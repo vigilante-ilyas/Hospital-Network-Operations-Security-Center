@@ -35,6 +35,68 @@ Network: 192.168.10.0/24
 - Identified an incorrect subnet assignment.
 - Documented corrective actions and preventive recommendations.
 
+## Practical Implementation & Evidence
+
+### 1. Hospital Network Topology
+
+Baseline hospital LAN connecting three clinical workstations
+and an HMS server through a Cisco Catalyst 2960 switch.
+
+![Hospital Network Topology](screenshots/01-network-topology.png)
+
+### 2. IPv4 Configuration
+
+Static IPv4 addressing using the 192.168.10.0/24 subnet.
+
+![IP Configuration](screenshots/02-static-ip-configuration.png)
+
+### 3. Network Connectivity Verification
+
+ICMP testing between the clinical workstation and HMS server.
+
+![Connectivity Test](screenshots/03-connectivity-test.png)
+
+### 4. HTTP Service Configuration
+
+Deployment of the simulated hospital web service.
+
+![HTTP Configuration](screenshots/04-http-server.png)
+
+### 5. Hospital Management System Portal
+
+Application accessibility testing from clinical workstations.
+
+![Hospital Portal](screenshots/05-hospital-portal.png)
+
+## Incident Case Study — INC-001
+
+### Root Cause Identification
+
+Incorrect static IP configuration placed a workstation
+in a different subnet.
+
+![Incorrect IP](screenshots/06-incident-incorrect-ip.png)
+
+### Failure Verification
+
+Connectivity testing during the simulated incident.
+
+![Failed Ping](screenshots/07-incident-failed-ping.png)
+
+### Service Restoration
+
+Connectivity verification following corrective action.
+
+![Incident Resolved](screenshots/08-incident-resolved.png)
+
+## Project Files
+
+- [Packet Tracer Network Files](network-topology/)
+- [Incident Reports](incident-reports/)
+- [Practical Evidence](screenshots/)
+
+
+
 ## Technologies
 
 - Cisco Packet Tracer
