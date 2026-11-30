@@ -1,56 +1,56 @@
+
 # Hospital Network Operations & Security Center (HNOSC)
 
-![Status](https://img.shields.io/badge/Project-In%20Development-blue)
-![Platform](https://img.shields.io/badge/Platform-Cisco%20Packet%20Tracer-green)
+![Project Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-Cisco%20Packet%20Tracer-blue)
 ![Domain](https://img.shields.io/badge/Domain-Network%20Operations-orange)
+![Security](https://img.shields.io/badge/Security-ACL%20%7C%20Port%20Security-red)
 
-## Project Overview
+## 1. Project Overview
 
-The Hospital Network Operations & Security Center (HNOSC) is an independent, hands-on network engineering project designed to simulate the IT infrastructure of a healthcare organization.
+The Hospital Network Operations & Security Center (HNOSC) is an independent, hands-on healthcare network infrastructure simulation designed to demonstrate practical skills in network engineering, network operations, infrastructure security, monitoring, troubleshooting, and incident response.
 
-The project focuses on network deployment, departmental segmentation, routing, infrastructure monitoring, network security, incident management and troubleshooting.
+The project simulates a hospital network with departmental segmentation, centralized services, access control, redundant switch connections, and centralized network monitoring.
 
-## Project Objectives
+It was developed using Cisco Packet Tracer as a practical portfolio project for Network Operations Center (NOC), Network Engineer, and IT Infrastructure Support roles.
 
-- Design a functional hospital network infrastructure.
-- Implement departmental network segmentation.
-- Configure Cisco routers and switches.
-- Establish secure and reliable network communication.
-- Simulate, investigate and resolve network incidents.
-- Develop practical Network Operations Center (NOC) engineering skills.
-- Maintain professional technical documentation.
+## 2. Final Network Architecture
 
-## Technologies and Skills
+![Final Hospital Network Topology](screenshots/60-final-hospital-network-topology.png)
 
-- Cisco Packet Tracer
-- Cisco IOS CLI
-- TCP/IP and IPv4 addressing
-- LAN and Ethernet networking
+### Infrastructure Components
+
+| Component | Quantity | Function |
+|---|---:|---|
+| Cisco 2911 Router | 1 | Inter-VLAN routing, DHCP and ACLs |
+| Cisco 2960 Switch | 2 | VLAN segmentation, switching and redundancy |
+| Hospital Server | 1 | HTTP, DNS, SNMP management and Syslog |
+| Authorized Workstations | 4 | Departmental network access |
+
+## 3. Technologies Implemented
+
+- IPv4 addressing and subnetting
+- Cisco IOS configuration
 - VLAN segmentation
 - IEEE 802.1Q trunking
 - Router-on-a-Stick architecture
 - Inter-VLAN routing
-- HTTP services
-- ICMP and ARP
-- Network troubleshooting
-- Root Cause Analysis (RCA)
-- Incident management
-- GitHub documentation
+- DHCP configuration and troubleshooting
+- DNS configuration and resolution
+- HTTP server configuration
+- Extended Access Control Lists (ACLs)
+- Sticky MAC address port security
+- Spanning Tree Protocol (STP)
+- Redundant switch links and automatic failover
+- Dedicated network management VLAN
+- SNMP read-only monitoring
+- Centralized Syslog collection
+- Network incident simulation and recovery
+- Root cause analysis and technical documentation
 
-## Network Infrastructure
+## 4. VLAN Architecture
 
-| Device | Model | Function |
-|---|---|---|
-| Hospital-R1 | Cisco 2911 | Inter-VLAN routing |
-| Hospital-SW1 | Cisco 2960 | Network switching |
-| HMS-Server | Server-PT | Hospital web services |
-| Doctor-PC-1 | PC-PT | Cardiology workstation |
-| Doctor-PC-2 | PC-PT | Emergency workstation |
-| Doctor-PC-3 | PC-PT | Administration workstation |
-
-## Network Addressing Plan
-
-| VLAN | Department | Subnet | Default Gateway |
+| VLAN ID | Department | Network | Gateway |
 |---|---|---|---|
 | 10 | Cardiology | 192.168.10.0/24 | 192.168.10.1 |
 | 20 | Emergency | 192.168.20.0/24 | 192.168.20.1 |
@@ -59,199 +59,257 @@ The project focuses on network deployment, departmental segmentation, routing, i
 | 50 | Servers | 192.168.50.0/24 | 192.168.50.1 |
 | 60 | NOC Management | 192.168.60.0/24 | 192.168.60.1 |
 
-### Endpoint Configuration
+VLAN 40 is provisioned for future laboratory workstations.
 
-| Device | IP Address | Switch Port | VLAN |
+## 5. IP Addressing Plan
+
+| Device | IP Address | Assignment |
+|---|---|---|
+| Doctor-PC-1 | 192.168.10.21 | DHCP |
+| Doctor-PC-2 | 192.168.20.21 | DHCP |
+| Doctor-PC-3 | 192.168.30.21 | DHCP |
+| Emergency-PC-2 | 192.168.20.22 | DHCP |
+| HMS-Server | 192.168.50.100 | Static |
+| Hospital-SW1 | 192.168.60.2 | Static |
+| Hospital-SW2 | 192.168.60.3 | Static |
+| Hospital-R1 Management | 192.168.60.1 | Static |
+
+All networks use a 255.255.255.0 subnet mask. Workstation addresses represent the DHCP leases observed during testing.
+
+## 6. Implementation Phases
+
+| Phase | Implementation | Status |
+|---|---|---|
+| 01 | Basic network infrastructure and connectivity | Completed |
+| 02 | Departmental VLAN segmentation | Completed |
+| 03 | Trunking and inter-VLAN routing | Completed |
+| 04 | Dynamic IP addressing using DHCP | Completed |
+| 05 | DNS and hospital web services | Completed |
+| 06 | Extended ACL configuration | Completed |
+| 07 | Port security and unauthorized device detection | Completed |
+| 08 | Network redundancy and STP failover | Completed |
+| 09 | SNMP monitoring and centralized Syslog | Completed |
+| 10 | Final infrastructure validation | Completed |
+
+## 7. Hospital Management System Portal
+
+A simulated internal hospital web portal was deployed on HMS-Server.
+
+- Server IP: 192.168.50.100
+- Internal hostname: hms.hospital.local
+- Protocol: HTTP
+- DNS: Internal DNS server
+
+The portal represents clinical service availability in a simulated environment. It does not contain actual patient records or functional clinical applications.
+
+![Hospital Portal](screenshots/58-final-hospital-service-validation.png)
+
+## 8. Network Security
+
+### Extended Access Control Lists
+
+An inbound extended ACL was implemented on the Cardiology router subinterface to:
+
+- Permit DHCP requests.
+- Permit DNS requests to the designated server.
+- Permit HTTP access to the hospital portal.
+- Deny other IP traffic entering through that subinterface.
+
+Testing confirmed that Cardiology workstations could resolve the hospital hostname while unauthorized inter-VLAN ICMP traffic was blocked.
+
+![ACL Validation](screenshots/59-final-security-validation.png)
+
+### Switch Port Security
+
+Port security was implemented on Hospital-SW1 FastEthernet0/1 using:
+
+- Maximum one authorized MAC address.
+- Sticky MAC address learning.
+- Shutdown violation mode.
+
+An unauthorized workstation was connected to the secured port, triggering a security violation and automatic port shutdown.
+
+![Port Security Violation](screenshots/37-port-security-violation.png)
+
+The authorized workstation was subsequently reconnected, the port recovered, and DNS connectivity verified.
+
+![Port Recovery](screenshots/38-port-security-recovery.png)
+
+## 9. Network Redundancy and STP
+
+Two redundant trunk links were established between Hospital-SW1 and Hospital-SW2.
+
+Hospital-SW1 was configured as the preferred STP Root Bridge for the hospital VLANs.
+
+| Interface | Normal STP Role |
+|---|---|
+| Hospital-SW2 Fa0/23 | Root Forwarding |
+| Hospital-SW2 Fa0/24 | Alternate Blocking |
+
+The primary connection was intentionally disabled to simulate a link failure.
+
+STP automatically activated the backup connection. Connectivity to the hospital server was successfully verified following convergence.
+
+![STP Failover](screenshots/44-stp-failover-verification.png)
+
+![Post-Failover Connectivity](screenshots/45-post-failover-connectivity.png)
+
+The primary link was subsequently restored and normal redundancy verified.
+
+## 10. Network Operations and Monitoring
+
+### Dedicated Management Network
+
+VLAN 60 was configured for network device management.
+
+Management connectivity between the router and both switches was verified through ICMP testing.
+
+### SNMP Monitoring
+
+Read-only SNMP monitoring was configured on all three network devices.
+
+The MIB Browser successfully retrieved device hostnames and router uptime remotely.
+
+| Device | Management IP | SNMP Retrieval |
+|---|---|---|
+| Hospital-R1 | 192.168.60.1 | Successful |
+| Hospital-SW1 | 192.168.60.2 | Successful |
+| Hospital-SW2 | 192.168.60.3 | Successful |
+
+![SNMP Router Monitoring](screenshots/51-snmp-router-monitoring.png)
+
+![SNMP Uptime Monitoring](screenshots/52-snmp-router-uptime.png)
+
+SNMPv1 was used for successful polling within the simulation. SNMPv3 is recommended for production deployments.
+
+### Centralized Syslog
+
+All three network devices were configured to forward Syslog messages to HMS-Server.
+
+- Syslog server: 192.168.50.100
+- Destination port: UDP 514
+- Centralized event collection verified from all three devices.
+
+![Centralized Syslog](screenshots/54-centralized-syslog-verification.png)
+
+A simulated interface failure also produced LINK and LINEPROTO events in the switch CLI.
+
+![Interface Failure Logs](screenshots/56-switch-interface-failure-logs.png)
+
+Centralized log delivery was verified, although the specific remote interface failure message could not be conclusively inspected in the Syslog interface.
+
+## 11. Incident Response and Troubleshooting
+
+| Incident | Root Cause | Resolution | Status |
 |---|---|---|---|
-| Doctor-PC-1 | 192.168.10.11 | Fa0/1 | 10 |
-| Doctor-PC-2 | 192.168.20.12 | Fa0/2 | 20 |
-| Doctor-PC-3 | 192.168.30.13 | Fa0/3 | 30 |
-| HMS-Server | 192.168.50.100 | Fa0/4 | 50 |
+| INC-001: Workstation connectivity failure | Incorrect IP subnet | Corrected IP configuration | Resolved |
+| INC-002: Unauthorized network device | Unauthorized MAC address | Port shutdown, authorized device reconnection and manual recovery | Resolved |
+| INC-003: Primary trunk failure | Simulated interface shutdown | STP failover and primary link restoration | Resolved |
+| INC-004: SNMP request timeout | Exact cause unconfirmed | Verified reachability, re-entered community string and changed SNMP version | Resolved |
 
-VLANs 40 and 60 are provisioned for future infrastructure expansion.
+### Troubleshooting Methodology
 
-## Phase 01 — Network Infrastructure Deployment
+1. Identify the reported issue.
+2. Verify physical and logical connectivity.
+3. Inspect IP configuration and network services.
+4. Review device configuration and operational logs.
+5. Isolate the probable root cause.
+6. Implement corrective action.
+7. Verify service restoration.
+8. Document the incident and supporting evidence.
 
-**Status: Completed**
+## 12. Final Validation Results
 
-- Designed a star network topology.
-- Deployed a Cisco switch, three workstations and a hospital server.
-- Configured static IPv4 addressing.
-- Verified network connectivity using ICMP.
-- Deployed a simulated Hospital Management System web portal.
-- Tested HTTP connectivity from all three workstations.
+| Test | Observed Result |
+|---|---|
+| DHCP address assignment | Passed |
+| DNS hostname resolution | Passed |
+| Inter-VLAN routing | Passed |
+| Hospital HTTP portal access | Passed |
+| Unauthorized Cardiology ICMP traffic | Blocked |
+| Authorized DNS traffic | Permitted |
+| Unauthorized MAC address detection | Passed |
+| Port security recovery | Passed |
+| STP loop prevention | Passed |
+| Automatic redundant link activation | Passed |
+| Post-failover connectivity | 0% packet loss |
+| Management VLAN connectivity | Passed |
+| SNMP hostname retrieval | Passed |
+| SNMP uptime retrieval | Passed |
+| Centralized Syslog collection | Passed |
+| Local interface failure detection | Passed |
+| Primary link restoration | Passed |
 
-### Initial Network Topology
+## 13. Project Files
 
-![Network Topology](screenshots/01-network-topology.png)
-
-### Static IP Configuration
-
-![IP Configuration](screenshots/02-static-ip-configuration.png)
-
-### Connectivity Verification
-
-![Connectivity Test](screenshots/03-connectivity-test.png)
-
-### HTTP Server Configuration
-
-![HTTP Server](screenshots/04-http-server.png)
-
-### Hospital Management System Portal
-
-![Hospital Portal](screenshots/05-hospital-portal.png)
-
-## Incident Management — INC-001
-
-**Incident:** Workstation unable to access hospital server.
-
-**Root Cause:** Incorrect IPv4 subnet configuration.
-
-### Investigation
-
-- Verified physical network connectivity.
-- Investigated endpoint IP configuration.
-- Performed ICMP connectivity tests.
-- Identified a subnet mismatch.
-- Restored the correct IPv4 configuration.
-- Collected troubleshooting and restoration evidence.
-
-### Incorrect IP Configuration
-
-![Incorrect IP](screenshots/06-incident-incorrect-ip.png)
-
-### Connectivity Failure
-
-![Failed Ping](screenshots/07-incident-failed-ping.png)
-
-### Incident Resolution
-
-![Incident Resolved](screenshots/08-incident-resolved.png)
-
-[View Incident Reports](incident-reports/)
-
-## Phase 02 — VLAN Segmentation
-
-**Status: Completed**
-
-- Configured six departmental VLANs.
-- Assigned switch access ports to appropriate VLANs.
-- Configured descriptive interface names.
-- Verified switch interface operational status.
-- Tested departmental isolation before implementing routing.
-
-### Default Switch Configuration
-
-![Default VLAN](screenshots/09-default-vlan-configuration.png)
-
-### Departmental VLAN Creation
-
-![VLAN Creation](screenshots/10-hospital-vlan-creation.png)
-
-### VLAN Port Assignment
-
-![Port Assignment](screenshots/11-vlan-port-assignment.png)
-
-### Switch Interface Verification
-
-![Interface Status](screenshots/12-switch-interface-status.png)
-
-### Pre-Routing Isolation Test
-
-![VLAN Isolation](screenshots/13-inter-vlan-isolation-test.png)
-
-## Phase 03 — Inter-VLAN Routing
-
-**Status: Completed**
-
-- Deployed a Cisco 2911 router.
-- Implemented Router-on-a-Stick architecture.
-- Configured IEEE 802.1Q trunking.
-- Created six router subinterfaces.
-- Configured departmental default gateways.
-- Verified router interface operational status.
-- Validated inter-VLAN network connectivity.
-- Tested application-level communication across VLANs.
-
-### Trunk Configuration
-
-![Trunk Configuration](screenshots/14-switch-trunk-configuration.png)
-
-### Router Subinterfaces
-
-![Router Subinterfaces](screenshots/15-router-subinterface-configuration.png)
-
-### Inter-VLAN Connectivity Test
-
-![Inter-VLAN Connectivity](screenshots/16-inter-vlan-connectivity-test.png)
-
-### Application-Level Connectivity
-
-![Hospital Portal Across VLANs](screenshots/17-inter-vlan-hospital-portal.png)
-
-## Network Performance Validation
-
-| Source | Destination | Packet Loss | Result |
-|---|---|---|---|
-| Cardiology | Emergency | 0% | PASS |
-| Cardiology | Administration | 0% | PASS |
-| Cardiology | HMS-Server | 0% | PASS |
-| Cardiology | HMS Web Portal | N/A | PASS |
-
-ICMP results were recorded after initial ARP resolution.
-
-Hospital portal address: `http://192.168.50.100`
-
-## Project Roadmap
-
-- [x] Network infrastructure deployment
-- [x] Static IPv4 addressing
-- [x] Hospital web server deployment
-- [x] Network incident simulation and troubleshooting
-- [x] Departmental VLAN segmentation
-- [x] IEEE 802.1Q trunking
-- [x] Inter-VLAN routing
-- [ ] DHCP configuration
-- [ ] DNS configuration
-- [ ] Access Control Lists (ACLs)
-- [ ] Switch port security
-- [ ] Network redundancy and STP
-- [ ] Network monitoring and SNMP
-- [ ] Centralized Syslog
-- [ ] Advanced incident simulations
-- [ ] Network operations documentation and SOPs
-
-## Project Files
-
+- [Final Cisco Packet Tracer Project](network-topology/HNOSC-Final-Project.pkt)
+- [Implementation Screenshots](screenshots/)
 - [Network Topology Files](network-topology/)
-- [Completed Inter-VLAN Routing Lab](network-topology/HNOSC-Phase03-InterVLAN-Routing.pkt)
-- [Technical Screenshots](screenshots/)
 - [Incident Reports](incident-reports/)
 
-## Professional Relevance
+To explore the simulation, download the final .pkt file and open it using Cisco Packet Tracer.
 
-This project demonstrates practical competencies relevant to:
+## 14. Practical Skills Demonstrated
 
-- Network Operations Center Engineer
-- Junior Network Engineer
-- Network Support Engineer
-- IT Infrastructure Support Engineer
-- IT Support Specialist
+### Network Engineering
 
-## Author
+- Network infrastructure design
+- Cisco router and switch configuration
+- VLAN planning and IP addressing
+- Inter-VLAN routing
+- Layer 2 redundancy
+
+### Network Operations
+
+- Device availability monitoring
+- SNMP-based information retrieval
+- Centralized event collection
+- Network fault isolation
+- Connectivity troubleshooting
+- Service restoration verification
+
+### Network Security
+
+- Traffic filtering using extended ACLs
+- MAC-based access restrictions
+- Unauthorized device detection
+- Security incident recovery
+- Logical network segmentation
+
+## 15. Project Limitations and Future Improvements
+
+This project is an educational simulation rather than a production-ready hospital network.
+
+Current limitations include:
+
+- Single router and server remain potential single points of failure.
+- Redundancy is implemented at the switch-link level.
+- ACL restrictions are implemented for the Cardiology VLAN.
+- Port security is demonstrated on one workstation access port.
+- SNMP monitoring uses a legacy protocol within the simulator.
+- Monitoring is manually performed rather than continuously automated.
+
+Future improvements:
+
+- Redundant routers and servers
+- SNMPv3 and secure management access
+- Enterprise firewall integration
+- Comprehensive inter-department security policies
+- NTP and synchronized event timestamps
+- Automated monitoring dashboards
+- SIEM integration
+- High availability and disaster recovery planning
+
+## 16. Author
 
 **Muhammad Ilyas Qureshi**
 
-BS Computer Science
+Bachelor of Science in Computer Science
 
-Aspiring Network Operations and Cybersecurity Professional
+Career interests: Network Operations, Network Engineering, IT Infrastructure and Cybersecurity.
 
-[GitHub Profile](https://github.com/vigilante-ilyas)
+GitHub: https://github.com/vigilante-ilyas
 
 ## Disclaimer
 
-This is an independent educational network simulation. It does not represent the actual infrastructure of any hospital or healthcare institution. All devices, departments and services are simulated. No real patient information is used.
-
----
-
-*Building reliable, secure and operationally resilient network infrastructure.
+HNOSC is an independently developed educational project created using Cisco Packet Tracer. It is not affiliated with any hospital or healthcare institution and does not represent an actual hospital's network infrastructure. No real patient data or confidential organizational information is used.
